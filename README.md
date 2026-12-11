@@ -1,13 +1,11 @@
 # nanasmadu-laravel-rust
 
-Package Laravel for Rust untuk katalog pada backend kafe `kedondongmasam`: item master,
+Package Laravel for Rust untuk katalog: item master,
 produk, varian, modifier, dan harga per outlet/channel/waktu.
 
 - Crate: `nanasmadu-laravel`
 - Provider: `NanasMaduServiceProvider`
 - Target: Rust 1.99, edition 2024, `laravel-rust` 0.3.0
-- Desain sistem dan DAG: `../kedondongmasam-laravel-rust/PLAN.md`
-- Aturan wajib: `../kedondongmasam-laravel-rust/AGENTS.md`
 
 ## Tipe
 

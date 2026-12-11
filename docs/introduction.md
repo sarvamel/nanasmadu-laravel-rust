@@ -1,7 +1,6 @@
 # nanasmadu-laravel
 
-`nanasmadu-laravel` menyimpan item master, produk, varian, modifier, dan harga untuk
-backend kafe `kedondongmasam`.
+`nanasmadu-laravel` menyimpan item master, produk, varian, modifier, dan harga.
 
 Provider `NanasMaduServiceProvider` mendaftarkan enam tabel: `nanas_items`,
 `nanas_products`, `nanas_variants`, `nanas_modifier_groups`, `nanas_modifiers`, dan
