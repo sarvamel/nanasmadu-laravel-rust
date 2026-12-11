@@ -9,3 +9,4 @@ All notable changes to this project are documented here. The format follows
 ### Added
 
 - Initial package scaffold from the `everything-laravel-rust` template.
+- Item, product, variant, modifier, and price models with the `Catalog` service: ledger-key rules per stock mode, price resolution by specificity and window, and menu building.

@@ -1,7 +1,10 @@
-//! Items, products, variants, modifiers, and prices for [Laravel for Rust](https://crates.io/crates/laravel-rust).
+//! The catalogue for [Laravel for Rust](https://crates.io/crates/laravel-rust).
 //!
-//! [`NanasMaduServiceProvider`] registers the package's migrations. Register it in
-//! your application:
+//! The package owns the item master (`nanas_items`), the sellable product rows
+//! (`nanas_products`), variants, modifier groups and modifiers, and price rows.
+//! It keeps a Laravel for Rust [`NanasMaduServiceProvider`] and a [`Catalog`]
+//! service. It does not know about orders, stock, or recipes; other packages
+//! reference items by their stable `key`.
 //!
 //! ```no_run
 //! use laravel::Application;
@@ -13,7 +16,33 @@
 //!     })
 //!     .create();
 //! ```
+//!
+//! ```no_run
+//! use nanasmadu_laravel::{Catalog, Channel, NewItem, NewPrice, NewProduct, StockMode};
+//!
+//! async fn seed(catalog: Catalog) -> Result<(), nanasmadu_laravel::NanasError> {
+//!     let item = catalog
+//!         .create_item(NewItem::product("kopi-susu", "Kopi Susu", "ml"))
+//!         .await?;
+//!     let product = catalog
+//!         .create_product(NewProduct::new(item.id, "Coffee", StockMode::Prepared))
+//!         .await?;
+//!     catalog
+//!         .set_price(NewPrice::new(product.id, Channel::DineIn, 22_000, "IDR"))
+//!         .await?;
+//!
+//!     Ok(())
+//! }
+//! ```
 
+mod error;
+mod models;
 mod provider;
+mod services;
+mod support;
 
+pub use error::{NanasError, NanasResult};
+pub use models::{Channel, Item, ItemKind, Modifier, ModifierGroup, Price, Product, StockMode, Variant};
 pub use provider::NanasMaduServiceProvider;
+pub use services::catalog::Catalog;
+pub use support::{MenuEntry, NewItem, NewModifier, NewModifierGroup, NewPrice, NewProduct, NewVariant};
