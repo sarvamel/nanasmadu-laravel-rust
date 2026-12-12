@@ -36,12 +36,19 @@
 //! ```
 
 mod error;
+mod events;
+mod integration;
 mod models;
 mod provider;
 mod services;
 mod support;
 
 pub use error::{NanasError, NanasResult};
+pub use events::{ItemCreated, VariantCreated};
+pub use integration::{
+    HasCatalogItem, ITEM_COLUMN, ITEM_TABLE, ItemId, VARIANT_COLUMN, VARIANT_TABLE, VariantId, item_column,
+    variant_column,
+};
 pub use models::{Channel, Item, ItemKind, Modifier, ModifierGroup, Price, Product, StockMode, Variant};
 pub use provider::NanasMaduServiceProvider;
 pub use services::catalog::Catalog;

@@ -1,6 +1,7 @@
 use laravel::model::create;
 
 use crate::error::{NanasError, NanasResult};
+use crate::events::VariantCreated;
 use crate::models::{Product, Variant};
 use crate::support::{NewVariant, normalize_key, normalize_name};
 
@@ -28,13 +29,22 @@ impl Catalog {
             return Err(NanasError::DuplicateKey { key });
         }
 
-        Ok(create!(Variant {
+        let variant = create!(Variant {
             product_id: input.product_id,
             key,
             name,
             sort: input.sort,
             active: input.active,
         })
-        .await?)
+        .await?;
+
+        VariantCreated {
+            variant_id: variant.id,
+            product_id: variant.product_id,
+        }
+        .dispatch()
+        .await?;
+
+        Ok(variant)
     }
 }

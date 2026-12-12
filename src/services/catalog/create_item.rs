@@ -1,6 +1,7 @@
 use laravel::model::create;
 
 use crate::error::{NanasError, NanasResult};
+use crate::events::ItemCreated;
 use crate::models::{Item, ItemKind};
 use crate::support::{NewItem, normalize_key, normalize_name, normalize_optional_key, normalize_unit};
 
@@ -25,7 +26,7 @@ impl Catalog {
             return Err(NanasError::DuplicateKey { key });
         }
 
-        Ok(create!(Item {
+        let item = create!(Item {
             key,
             name,
             kind: input.kind,
@@ -34,6 +35,10 @@ impl Catalog {
             active: input.active,
             ..
         })
-        .await?)
+        .await?;
+
+        ItemCreated { item_id: item.id }.dispatch().await?;
+
+        Ok(item)
     }
 }
