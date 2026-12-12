@@ -1,7 +1,7 @@
 use laravel::model::model;
 
 /// A group of modifiers, such as `Milk` or `Extra Shot`.
-#[model(table = "nanas_modifier_groups")]
+#[model(table = "nanasmadu_modifier_groups")]
 pub struct ModifierGroup {
     /// The primary key.
     pub id: i64,

@@ -1,7 +1,7 @@
 //! The catalogue for [Laravel for Rust](https://crates.io/crates/laravel-rust).
 //!
-//! The package owns the item master (`nanas_items`), the sellable product rows
-//! (`nanas_products`), variants, modifier groups and modifiers, and price rows.
+//! The package owns the item master (`nanasmadu_items`), the sellable product rows
+//! (`nanasmadu_products`), variants, modifier groups and modifiers, and price rows.
 //! It keeps a Laravel for Rust [`NanasMaduServiceProvider`] and a [`Catalog`]
 //! service. It does not know about orders, stock, or recipes; other packages
 //! reference items by their stable `key`.

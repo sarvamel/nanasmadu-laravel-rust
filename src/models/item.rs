@@ -18,7 +18,7 @@ pub enum ItemKind {
 /// The key is stable and is used in ledger keys. An ingredient always has a
 /// ledger key. A product's ledger key depends on its stock mode and is checked
 /// when the product row is created.
-#[model(table = "nanas_items")]
+#[model(table = "nanasmadu_items")]
 pub struct Item {
     /// The primary key.
     pub id: i64,

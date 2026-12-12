@@ -3,7 +3,7 @@ use laravel::db::Transaction;
 /// Create the catalogue tables.
 pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
     tx.schema()
-        .create("nanas_items", |table| {
+        .create("nanasmadu_items", |table| {
             table.id();
             table.string("key").length(191).unique();
             table.string("name");
@@ -18,11 +18,11 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
         .await?;
 
     tx.schema()
-        .create("nanas_products", |table| {
+        .create("nanasmadu_products", |table| {
             table.id();
             table
                 .foreign_id("item_id")
-                .references("nanas_items")
+                .references("nanasmadu_items")
                 .cascade_on_delete();
             table.string("category");
             table.text("description").nullable();
@@ -38,11 +38,11 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
         .await?;
 
     tx.schema()
-        .create("nanas_variants", |table| {
+        .create("nanasmadu_variants", |table| {
             table.id();
             table
                 .foreign_id("product_id")
-                .references("nanas_products")
+                .references("nanasmadu_products")
                 .cascade_on_delete();
             table.string("key").length(191);
             table.string("name");
@@ -54,7 +54,7 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
         .await?;
 
     tx.schema()
-        .create("nanas_modifier_groups", |table| {
+        .create("nanasmadu_modifier_groups", |table| {
             table.id();
             table.string("key").length(191).unique();
             table.string("name");
@@ -66,11 +66,11 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
         .await?;
 
     tx.schema()
-        .create("nanas_modifiers", |table| {
+        .create("nanasmadu_modifiers", |table| {
             table.id();
             table
                 .foreign_id("group_id")
-                .references("nanas_modifier_groups")
+                .references("nanasmadu_modifier_groups")
                 .cascade_on_delete();
             table.string("key").length(191);
             table.string("name");
@@ -83,13 +83,13 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
         .await?;
 
     tx.schema()
-        .create("nanas_prices", |table| {
+        .create("nanasmadu_prices", |table| {
             table.id();
             table
                 .foreign_id("product_id")
-                .references("nanas_products")
+                .references("nanasmadu_products")
                 .cascade_on_delete();
-            table.foreign_id("variant_id").nullable().references("nanas_variants");
+            table.foreign_id("variant_id").nullable().references("nanasmadu_variants");
             table.string("outlet_key").length(191).nullable();
             table.string("channel");
             table.big_integer("amount");

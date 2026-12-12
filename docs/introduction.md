@@ -2,9 +2,9 @@
 
 `nanasmadu-laravel` menyimpan item master, produk, varian, modifier, dan harga.
 
-Provider `NanasMaduServiceProvider` mendaftarkan enam tabel: `nanas_items`,
-`nanas_products`, `nanas_variants`, `nanas_modifier_groups`, `nanas_modifiers`, dan
-`nanas_prices`.
+Provider `NanasMaduServiceProvider` mendaftarkan enam tabel: `nanasmadu_items`,
+`nanasmadu_products`, `nanasmadu_variants`, `nanasmadu_modifier_groups`, `nanasmadu_modifiers`, dan
+`nanasmadu_prices`.
 
 ```rust
 use laravel::Application;
@@ -55,7 +55,7 @@ assert_eq!(
   dan `Service` dilarang punya.
 - `Stocked` memakai saldo stok, `Prepared` dibuat dari resep, `Service` tidak menyentuh
   stok sama sekali.
-- Harga berada di `nanas_prices` dengan dimensi opsional: varian, outlet, channel, dan
+- Harga berada di `nanasmadu_prices` dengan dimensi opsional: varian, outlet, channel, dan
   jendela waktu. Harga paling spesifik menang.
 - `Catalog::menu` mengembalikan `MenuEntry` berisi produk, item, dan `Money` dari
   `dukupalembang`.

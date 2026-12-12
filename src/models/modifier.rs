@@ -1,7 +1,7 @@
 use laravel::model::model;
 
 /// One choice inside a modifier group.
-#[model(table = "nanas_modifiers")]
+#[model(table = "nanasmadu_modifiers")]
 pub struct Modifier {
     /// The primary key.
     pub id: i64,

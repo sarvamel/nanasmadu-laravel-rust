@@ -16,7 +16,7 @@ pub enum StockMode {
 }
 
 /// The sellable side of a product item.
-#[model(table = "nanas_products")]
+#[model(table = "nanasmadu_products")]
 pub struct Product {
     /// The primary key.
     pub id: i64,

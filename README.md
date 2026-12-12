@@ -20,7 +20,7 @@ produk, varian, modifier, dan harga per outlet/channel/waktu.
 - `key` item stabil dan dipakai lintas package; tidak pernah berubah setelah dipakai.
 - Ingredient wajib punya `ledger_key`. `Stocked` product wajib punya `ledger_key`;
   `Prepared` dan `Service` dilarang punya `ledger_key`.
-- Harga disimpan di `nanas_prices`, bukan di item. `resolve_price` memilih harga paling
+- Harga disimpan di `nanasmadu_prices`, bukan di item. `resolve_price` memilih harga paling
   spesifik: varian+outlet > varian > outlet > umum. Harga kedaluwarsa dan belum mulai
   diabaikan.
 - `menu` hanya memuat produk aktif dengan item aktif dan harga yang bisa di-resolve.

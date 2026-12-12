@@ -1,7 +1,7 @@
 use laravel::model::model;
 
 /// A named variation of a product, such as `Large` or `Hot`.
-#[model(table = "nanas_variants")]
+#[model(table = "nanasmadu_variants")]
 pub struct Variant {
     /// The primary key.
     pub id: i64,

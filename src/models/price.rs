@@ -16,7 +16,7 @@ pub enum Channel {
 }
 
 /// A price for a product, optionally narrowed to a variant, outlet, and window.
-#[model(table = "nanas_prices")]
+#[model(table = "nanasmadu_prices")]
 pub struct Price {
     /// The primary key.
     pub id: i64,
