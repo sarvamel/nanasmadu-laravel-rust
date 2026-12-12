@@ -2,17 +2,17 @@
 //!
 //! The package owns the item master (`nanasmadu_items`), the sellable product rows
 //! (`nanasmadu_products`), variants, modifier groups and modifiers, and price rows.
-//! It keeps a Laravel for Rust [`NanasMaduServiceProvider`] and a [`Catalog`]
+//! It keeps a Laravel for Rust [`NanasmaduServiceProvider`] and a [`Catalog`]
 //! service. It does not know about orders, stock, or recipes; other packages
 //! reference items by their stable `key`.
 //!
 //! ```no_run
 //! use laravel::Application;
-//! use nanasmadu_laravel::NanasMaduServiceProvider;
+//! use nanasmadu_laravel::NanasmaduServiceProvider;
 //!
 //! let _app = Application::configure()
 //!     .with_providers(|providers| {
-//!         providers.add(NanasMaduServiceProvider);
+//!         providers.add(NanasmaduServiceProvider);
 //!     })
 //!     .create();
 //! ```
@@ -50,6 +50,6 @@ pub use integration::{
     variant_column,
 };
 pub use models::{Channel, Item, ItemKind, Modifier, ModifierGroup, Price, Product, StockMode, Variant};
-pub use provider::NanasMaduServiceProvider;
+pub use provider::NanasmaduServiceProvider;
 pub use services::catalog::Catalog;
 pub use support::{MenuEntry, NewItem, NewModifier, NewModifierGroup, NewPrice, NewProduct, NewVariant};
