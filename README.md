@@ -4,7 +4,7 @@ Package Laravel for Rust untuk katalog: item master,
 produk, varian, modifier, dan harga per outlet/channel/waktu.
 
 - Crate: `nanasmadu-laravel`
-- Provider: `NanasMaduServiceProvider`
+- Provider: `NanasmaduServiceProvider`
 - Target: Rust 1.99, edition 2024, `laravel-rust` 0.3.0
 
 ## Tipe

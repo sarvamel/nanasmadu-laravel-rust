@@ -4,9 +4,9 @@ use laravel::foundation::ServiceProvider;
 laravel::db::migrations!(fn package_migrations = "database/migrations");
 
 /// Registers the package's migrations.
-pub struct NanasMaduServiceProvider;
+pub struct NanasmaduServiceProvider;
 
-impl ServiceProvider for NanasMaduServiceProvider {
+impl ServiceProvider for NanasmaduServiceProvider {
     fn register(&self, app: &mut Registrar) {
         app.migrations().add(package_migrations());
 

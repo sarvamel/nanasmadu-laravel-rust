@@ -2,17 +2,17 @@
 
 `nanasmadu-laravel` menyimpan item master, produk, varian, modifier, dan harga.
 
-Provider `NanasMaduServiceProvider` mendaftarkan enam tabel: `nanasmadu_items`,
+Provider `NanasmaduServiceProvider` mendaftarkan enam tabel: `nanasmadu_items`,
 `nanasmadu_products`, `nanasmadu_variants`, `nanasmadu_modifier_groups`, `nanasmadu_modifiers`, dan
 `nanasmadu_prices`.
 
 ```rust
 use laravel::Application;
-use nanasmadu_laravel::NanasMaduServiceProvider;
+use nanasmadu_laravel::NanasmaduServiceProvider;
 
 let app = Application::configure()
     .with_providers(|providers| {
-        providers.add(NanasMaduServiceProvider);
+        providers.add(NanasmaduServiceProvider);
     })
     .create();
 ```

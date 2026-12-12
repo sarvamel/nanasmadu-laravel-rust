@@ -1,12 +1,12 @@
 use laravel::Application;
 use laravel::foundation::ApplicationBuilder;
 
-use nanasmadu_laravel::NanasMaduServiceProvider;
+use nanasmadu_laravel::NanasmaduServiceProvider;
 
 pub(crate) fn configure() -> ApplicationBuilder {
     Application::configure()
         .with_providers(|providers| {
-            providers.add(NanasMaduServiceProvider);
+            providers.add(NanasmaduServiceProvider);
         })
         .with_routing(|routing, _| {
             routing.web(|route| {

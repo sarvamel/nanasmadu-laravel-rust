@@ -1,18 +1,18 @@
 #![allow(dead_code, missing_docs)]
 
-use dukupalembang_laravel::DukuPalembangServiceProvider;
+use dukupalembang_laravel::DukupalembangServiceProvider;
 use laravel::foundation::{Application, ApplicationBuilder};
-use nanasmadu_laravel::NanasMaduServiceProvider;
-use sawomatang_laravel::SawoMatangServiceProvider;
+use nanasmadu_laravel::NanasmaduServiceProvider;
+use sawomatang_laravel::SawomatangServiceProvider;
 
 /// Build the test application shared by the package's integration tests.
 pub fn configure() -> ApplicationBuilder {
     let builder = Application::configure()
         .for_testing(env!("CARGO_MANIFEST_DIR"))
         .with_providers(|providers| {
-            providers.add(DukuPalembangServiceProvider);
-            providers.add(SawoMatangServiceProvider);
-            providers.add(NanasMaduServiceProvider);
+            providers.add(DukupalembangServiceProvider);
+            providers.add(SawomatangServiceProvider);
+            providers.add(NanasmaduServiceProvider);
         })
         .refresh_database();
 
