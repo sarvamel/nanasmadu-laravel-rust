@@ -1,6 +1,6 @@
 use crate::error::NanasResult;
-use crate::integration::{HasCatalogItem, ItemId, VariantId};
-use crate::models::{Item, Variant};
+use crate::integration::{HasCatalogItem, HasCatalogModifier, ItemId, ModifierId, VariantId};
+use crate::models::{Item, Modifier, Variant};
 
 use super::Catalog;
 
@@ -42,6 +42,34 @@ impl Catalog {
         Ok(Item::query()
             .filter(Item::id.is_in(raw))
             .order_by(Item::id)
+            .get()
+            .await?)
+    }
+
+    /// Finds a modifier by typed ID.
+    pub async fn find_modifier_by_id(&self, id: ModifierId) -> NanasResult<Option<Modifier>> {
+        Ok(Modifier::query().filter(Modifier::id.eq(id.get())).first().await?)
+    }
+
+    /// Looks up the modifier a consumer model refers to.
+    pub async fn modifier_for(&self, owner: &impl HasCatalogModifier) -> NanasResult<Option<Modifier>> {
+        match owner.modifier_id() {
+            Some(id) => self.find_modifier_by_id(id).await,
+            None => Ok(None),
+        }
+    }
+
+    /// Loads several modifiers in one query.
+    pub async fn modifiers_by_ids(&self, ids: &[ModifierId]) -> NanasResult<Vec<Modifier>> {
+        if ids.is_empty() {
+            return Ok(Vec::new());
+        }
+
+        let raw: Vec<i64> = ids.iter().map(|id| id.get()).collect();
+
+        Ok(Modifier::query()
+            .filter(Modifier::id.is_in(raw))
+            .order_by(Modifier::id)
             .get()
             .await?)
     }
