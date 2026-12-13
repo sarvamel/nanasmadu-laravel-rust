@@ -5,8 +5,9 @@ mod common;
 use laravel::Application;
 
 use nanasmadu_laravel::{
-    Catalog, HasCatalogItem, ITEM_COLUMN, ITEM_TABLE, ItemId, NewItem, NewProduct, NewVariant, StockMode,
-    VARIANT_COLUMN, VARIANT_TABLE, VariantId,
+    Catalog, HasCatalogItem, HasCatalogModifier, ITEM_COLUMN, ITEM_TABLE, ItemId, MODIFIER_COLUMN, MODIFIER_TABLE,
+    ModifierId, NewItem, NewModifier, NewModifierGroup, NewProduct, NewVariant, StockMode, VARIANT_COLUMN,
+    VARIANT_TABLE, VariantId,
 };
 
 struct ConsumerOrderLine {
@@ -21,6 +22,16 @@ impl HasCatalogItem for ConsumerOrderLine {
 
     fn variant_id(&self) -> Option<VariantId> {
         self.variant_id.map(VariantId::new)
+    }
+}
+
+struct ConsumerLineModifier {
+    modifier_id: Option<i64>,
+}
+
+impl HasCatalogModifier for ConsumerLineModifier {
+    fn modifier_id(&self) -> Option<ModifierId> {
+        self.modifier_id.map(ModifierId::new)
     }
 }
 
@@ -61,6 +72,40 @@ async fn resolves_an_item_and_variant(_app: Application) -> laravel::Result<()> 
     assert_eq!(ITEM_COLUMN, "item_id");
     assert_eq!(VARIANT_TABLE, "nanasmadu_variants");
     assert_eq!(VARIANT_COLUMN, "variant_id");
+
+    Ok(())
+}
+
+#[laravel::test(app = common::create)]
+async fn resolves_a_modifier(_app: Application) -> laravel::Result<()> {
+    let group = Catalog::new()
+        .create_modifier_group(NewModifierGroup::new("milk", "Milk"))
+        .await?;
+    let modifier = Catalog::new()
+        .add_modifier(NewModifier::new(group.id, "oat", "Oat", 5_000, "IDR"))
+        .await?;
+    let line = ConsumerLineModifier {
+        modifier_id: Some(modifier.id),
+    };
+
+    assert_eq!(
+        Catalog::new()
+            .modifier_for(&line)
+            .await?
+            .expect("modifier for owner")
+            .id,
+        modifier.id
+    );
+    assert_eq!(
+        Catalog::new()
+            .find_modifier_by_id(ModifierId::new(modifier.id))
+            .await?
+            .expect("modifier by typed ID")
+            .key,
+        "oat"
+    );
+    assert_eq!(MODIFIER_TABLE, "nanasmadu_modifiers");
+    assert_eq!(MODIFIER_COLUMN, "modifier_id");
 
     Ok(())
 }

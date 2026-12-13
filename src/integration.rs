@@ -10,6 +10,10 @@ pub const ITEM_COLUMN: &str = "item_id";
 pub const VARIANT_TABLE: &str = "nanasmadu_variants";
 /// The reference column a consumer adds for a variant.
 pub const VARIANT_COLUMN: &str = "variant_id";
+/// The table that stores modifiers.
+pub const MODIFIER_TABLE: &str = "nanasmadu_modifiers";
+/// The reference column a consumer adds for a modifier.
+pub const MODIFIER_COLUMN: &str = "modifier_id";
 
 /// A typed item identifier.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -67,6 +71,34 @@ impl From<i64> for VariantId {
     }
 }
 
+/// A typed modifier identifier.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub struct ModifierId(i64);
+
+impl ModifierId {
+    /// Wraps a stored modifier ID.
+    pub const fn new(value: i64) -> Self {
+        Self(value)
+    }
+
+    /// Returns the stored value.
+    pub const fn get(self) -> i64 {
+        self.0
+    }
+}
+
+impl From<ModifierId> for i64 {
+    fn from(id: ModifierId) -> Self {
+        id.get()
+    }
+}
+
+impl From<i64> for ModifierId {
+    fn from(value: i64) -> Self {
+        Self::new(value)
+    }
+}
+
 /// A consumer model that refers to a catalogue item and, optionally, a variant.
 pub trait HasCatalogItem {
     /// The item the model refers to, when one is set.
@@ -76,6 +108,12 @@ pub trait HasCatalogItem {
     fn variant_id(&self) -> Option<VariantId> {
         None
     }
+}
+
+/// A consumer model that refers to a catalogue modifier.
+pub trait HasCatalogModifier {
+    /// The modifier the model refers to, when one is set.
+    fn modifier_id(&self) -> Option<ModifierId>;
 }
 
 /// Adds the indexed nullable item column to a consumer table.
@@ -88,4 +126,10 @@ pub fn item_column(table: &mut Blueprint) {
 pub fn variant_column(table: &mut Blueprint) {
     table.big_integer(VARIANT_COLUMN).nullable();
     table.index([VARIANT_COLUMN]);
+}
+
+/// Adds the indexed nullable modifier column to a consumer table.
+pub fn modifier_column(table: &mut Blueprint) {
+    table.big_integer(MODIFIER_COLUMN).nullable();
+    table.index([MODIFIER_COLUMN]);
 }

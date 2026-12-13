@@ -46,8 +46,8 @@ mod support;
 pub use error::{NanasError, NanasResult};
 pub use events::{ItemCreated, VariantCreated};
 pub use integration::{
-    HasCatalogItem, ITEM_COLUMN, ITEM_TABLE, ItemId, VARIANT_COLUMN, VARIANT_TABLE, VariantId, item_column,
-    variant_column,
+    HasCatalogItem, HasCatalogModifier, ITEM_COLUMN, ITEM_TABLE, ItemId, MODIFIER_COLUMN, MODIFIER_TABLE, ModifierId,
+    VARIANT_COLUMN, VARIANT_TABLE, VariantId, item_column, modifier_column, variant_column,
 };
 pub use models::{Channel, Item, ItemKind, Modifier, ModifierGroup, Price, Product, StockMode, Variant};
 pub use provider::NanasmaduServiceProvider;
