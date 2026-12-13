@@ -62,9 +62,11 @@ assert_eq!(
 
 ## Instalasi
 
-Selama package belum dipublikasikan, gunakan path dependency ke direktori sibling:
+Crate tersedia di crates.io:
 
 ```toml
 [dependencies]
-nanasmadu-laravel = { path = "../nanasmadu-laravel-rust" }
+nanasmadu-laravel = "0.1"
 ```
+
+Daftarkan `NanasmaduServiceProvider` seperti di `docs/installation.md`.
