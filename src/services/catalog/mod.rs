@@ -9,6 +9,7 @@ mod find;
 mod integration;
 mod menu;
 mod resolve_price;
+mod set_active;
 mod set_price;
 
 /// Reads and writes the item master, menu, and prices.

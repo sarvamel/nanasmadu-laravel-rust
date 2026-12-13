@@ -5,7 +5,8 @@ mod common;
 use laravel::Application;
 
 use nanasmadu_laravel::{
-    Catalog, Channel, NanasError, NewItem, NewModifier, NewModifierGroup, NewPrice, NewProduct, NewVariant, StockMode,
+    Catalog, CatalogTarget, Channel, NanasError, NewItem, NewModifier, NewModifierGroup, NewPrice, NewProduct,
+    NewVariant, StockMode,
 };
 
 fn catalog() -> Catalog {
@@ -235,6 +236,129 @@ async fn rejects_a_variant_from_another_product(_app: Application) -> laravel::R
         .unwrap_err();
 
     assert!(matches!(error, NanasError::VariantNotFound(_)));
+
+    Ok(())
+}
+
+#[laravel::test(app = common::create)]
+async fn deactivating_a_product_hides_it_from_the_menu(_app: Application) -> laravel::Result<()> {
+    let coffee = seed_product(&catalog(), "kopi", StockMode::Prepared).await?;
+
+    catalog()
+        .set_price(NewPrice::new(coffee, Channel::DineIn, 22_000, "IDR"))
+        .await?;
+
+    assert_eq!(catalog().menu(None, Channel::DineIn).await?.len(), 1);
+
+    catalog().set_active(CatalogTarget::Product(coffee), false).await?;
+
+    assert!(catalog().menu(None, Channel::DineIn).await?.is_empty());
+
+    catalog().set_active(CatalogTarget::Product(coffee), true).await?;
+
+    assert_eq!(catalog().menu(None, Channel::DineIn).await?.len(), 1);
+
+    Ok(())
+}
+
+#[laravel::test(app = common::create)]
+async fn deactivating_an_item_hides_its_product(_app: Application) -> laravel::Result<()> {
+    let item = catalog().create_item(NewItem::product("kopi", "Kopi", "pcs")).await?;
+    let product = catalog()
+        .create_product(NewProduct::new(item.id, "Coffee", StockMode::Prepared))
+        .await?;
+
+    catalog()
+        .set_price(NewPrice::new(product.id, Channel::DineIn, 22_000, "IDR"))
+        .await?;
+    catalog().set_active(CatalogTarget::Item(item.id), false).await?;
+
+    assert!(catalog().menu(None, Channel::DineIn).await?.is_empty());
+
+    assert!(!catalog().find_item("kopi").await?.expect("item").active);
+
+    Ok(())
+}
+
+#[laravel::test(app = common::create)]
+async fn deactivating_a_variant_and_a_modifier_keeps_them(_app: Application) -> laravel::Result<()> {
+    let coffee = seed_product(&catalog(), "kopi", StockMode::Prepared).await?;
+    let variant = catalog().add_variant(NewVariant::new(coffee, "large", "Large")).await?;
+    let group = catalog()
+        .create_modifier_group(NewModifierGroup::new("milk", "Milk"))
+        .await?;
+    let oat = catalog()
+        .add_modifier(NewModifier::new(group.id, "oat", "Oat", 5_000, "IDR"))
+        .await?;
+
+    catalog().set_active(CatalogTarget::Variant(variant.id), false).await?;
+    catalog().set_active(CatalogTarget::Modifier(oat.id), false).await?;
+
+    assert!(!catalog().variants(coffee).await?[0].active);
+    assert!(!catalog().modifiers(group.id).await?[0].active);
+
+    catalog().set_active(CatalogTarget::Variant(variant.id), true).await?;
+    catalog().set_active(CatalogTarget::Modifier(oat.id), true).await?;
+
+    assert!(catalog().variants(coffee).await?[0].active);
+    assert!(catalog().modifiers(group.id).await?[0].active);
+
+    Ok(())
+}
+
+#[laravel::test(app = common::create)]
+async fn deactivating_a_modifier_group_hides_it(_app: Application) -> laravel::Result<()> {
+    let group = catalog()
+        .create_modifier_group(NewModifierGroup::new("milk", "Milk"))
+        .await?;
+
+    assert_eq!(catalog().modifier_groups().await?.len(), 1);
+
+    catalog()
+        .set_active(CatalogTarget::ModifierGroup(group.id), false)
+        .await?;
+
+    assert!(catalog().modifier_groups().await?.is_empty());
+
+    catalog()
+        .set_active(CatalogTarget::ModifierGroup(group.id), true)
+        .await?;
+
+    assert_eq!(catalog().modifier_groups().await?.len(), 1);
+
+    Ok(())
+}
+
+#[laravel::test(app = common::create)]
+async fn rejects_an_activation_target_that_does_not_exist(_app: Application) -> laravel::Result<()> {
+    assert!(matches!(
+        catalog()
+            .set_active(CatalogTarget::Product(9_999), false)
+            .await
+            .unwrap_err(),
+        NanasError::ProductNotFound(9_999)
+    ));
+    assert!(matches!(
+        catalog()
+            .set_active(CatalogTarget::Variant(9_999), false)
+            .await
+            .unwrap_err(),
+        NanasError::VariantNotFound(9_999)
+    ));
+    assert!(matches!(
+        catalog()
+            .set_active(CatalogTarget::Modifier(9_999), false)
+            .await
+            .unwrap_err(),
+        NanasError::ModifierNotFound(9_999)
+    ));
+    assert!(matches!(
+        catalog()
+            .set_active(CatalogTarget::ModifierGroup(9_999), false)
+            .await
+            .unwrap_err(),
+        NanasError::GroupNotFound(_)
+    ));
 
     Ok(())
 }

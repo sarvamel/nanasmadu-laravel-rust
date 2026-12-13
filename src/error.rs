@@ -85,6 +85,9 @@ pub enum NanasError {
     /// No modifier group has this ID or key.
     #[error("modifier group `{0}` does not exist")]
     GroupNotFound(String),
+    /// No modifier has this ID.
+    #[error("modifier {0} does not exist")]
+    ModifierNotFound(i64),
     /// No active price matches the request.
     #[error("no price for product {0} at this outlet and channel")]
     PriceNotFound(i64),
