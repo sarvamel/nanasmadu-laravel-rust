@@ -52,4 +52,4 @@ pub use integration::{
 pub use models::{Channel, Item, ItemKind, Modifier, ModifierGroup, Price, Product, StockMode, Variant};
 pub use provider::NanasmaduServiceProvider;
 pub use services::catalog::Catalog;
-pub use support::{MenuEntry, NewItem, NewModifier, NewModifierGroup, NewPrice, NewProduct, NewVariant};
+pub use support::{CatalogTarget, MenuEntry, NewItem, NewModifier, NewModifierGroup, NewPrice, NewProduct, NewVariant};

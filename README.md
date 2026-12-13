@@ -24,6 +24,9 @@ produk, varian, modifier, dan harga per outlet/channel/waktu.
   spesifik: varian+outlet > varian > outlet > umum. Harga kedaluwarsa dan belum mulai
   diabaikan.
 - `menu` hanya memuat produk aktif dengan item aktif dan harga yang bisa di-resolve.
+- `set_active` mengubah flag `active` item, produk, varian, modifier, atau modifier
+  group tanpa menghapus riwayat. Baris nonaktif tidak muncul di `menu` atau
+  `modifier_groups`.
 - Tidak ada order, stok, atau resep di package ini.
 
 ## Test

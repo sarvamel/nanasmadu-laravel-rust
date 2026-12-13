@@ -1,3 +1,4 @@
+mod catalog_target;
 mod menu_entry;
 mod new_item;
 mod new_modifier;
@@ -6,6 +7,7 @@ mod new_price;
 mod new_product;
 mod new_variant;
 
+pub use catalog_target::CatalogTarget;
 pub use menu_entry::MenuEntry;
 pub use new_item::NewItem;
 pub use new_modifier::NewModifier;
