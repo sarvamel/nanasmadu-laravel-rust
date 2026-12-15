@@ -8,7 +8,7 @@ It is a catalogue package: it does not own orders, stock consumption, or recipes
 know what an item, product, variant, or modifier means. Other packages reference items by their
 stable `key`.
 
-Package: `nanasmadu-laravel` 0.1.2. Library: `nanasmadu_laravel`. Provider:
+Package: `nanasmadu-laravel` 0.1.8. Library: `nanasmadu_laravel`. Provider:
 `NanasmaduServiceProvider`. Runtime: Rust 1.99, edition 2024, `laravel-rust` 0.3.0.
 
 ## Install
