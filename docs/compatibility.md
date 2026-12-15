@@ -1,12 +1,12 @@
 # Compatibility
 
-Version evidence for `nanasmadu-laravel` 0.1.2 at commit `6a9411f` (2026-12-15 audit).
+Version evidence for `nanasmadu-laravel` 0.1.8 at commit `6a9411f` (2026-12-15 audit).
 
 ## Versions
 
 | Item | Value | Source |
 | --- | --- | --- |
-| Package | `nanasmadu-laravel` 0.1.2 | `Cargo.toml:1-3` |
+| Package | `nanasmadu-laravel` 0.1.8 | `Cargo.toml:1-3` |
 | Library | `nanasmadu_laravel` | `Cargo.toml:22-24` |
 | MSRV / edition | Rust 1.99 / 2024 | `Cargo.toml:4-5` |
 | Framework dep | `laravel-rust` 0.3.0 with feature `database` | `Cargo.toml:41-46` |
